@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic IA — AXEM IA | Où votre entreprise perd-elle du temps ?</title>
+<meta name="description" content="En 90 secondes, découvrez où l'IA peut faire gagner du temps à votre équipe : diagnostic interactif et estimation prudente du temps récupérable. Une démonstration créée pour AXEM IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bleu:#2349FF; --creme:#FAF6EA; --encre:#0B0D12;
+    --bleu-doux:#E3E9FF; --gris:#5A5E6B; --ligne:#E4DFCE;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--creme);color:var(--encre);line-height:1.55;font-size:17px}
+  h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif;font-weight:700;line-height:1.12}
+  img{max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--bleu)}
+  .btn{display:inline-block;background:var(--bleu);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid var(--bleu);cursor:pointer;font-size:1rem;transition:.15s}
+  .btn:hover{background:var(--encre);border-color:var(--encre)}
+  .btn.ghost{background:transparent;color:var(--bleu)}
+  .btn.ghost:hover{background:var(--bleu);color:#fff}
+
+  header{position:sticky;top:0;background:rgba(250,246,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne);z-index:50}
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+  .header-in img{height:34px;width:auto}
+  .header-in .btn{padding:9px 18px;font-size:.92rem}
+  .badge-demo{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--encre);color:var(--creme);padding:4px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+
+  .hero{padding:64px 0 40px;text-align:left}
+  .hero .kicker{color:var(--bleu);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;margin-bottom:16px}
+  .hero h1{font-size:clamp(2.1rem,5.2vw,3.6rem);max-width:16em}
+  .hero h1 em{color:var(--bleu);font-style:italic}
+  .hero p.lead{font-size:1.18rem;color:var(--gris);max-width:38em;margin:20px 0 28px}
+  .hero .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero .note{font-size:.88rem;color:var(--gris)}
+  .chiffres{display:flex;gap:34px;flex-wrap:wrap;margin-top:42px}
+  .chiffres .c b{font-family:"Fraunces",serif;font-size:1.7rem;display:block;color:var(--encre)}
+  .chiffres .c span{font-size:.9rem;color:var(--gris)}
+
+  section{padding:52px 0}
+  .section-titre{font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:10px}
+  .section-titre em{color:var(--bleu);font-style:italic}
+  .section-sous{color:var(--gris);max-width:42em;margin-bottom:30px}
+
+  /* Diagnostic */
+  #diagnostic{background:var(--encre);color:var(--creme);border-radius:28px;padding:44px 34px;margin:20px 0}
+  #diagnostic h2{color:var(--creme)}
+  #diagnostic .section-sous{color:#B9BDC9}
+  .progress{height:8px;background:#262A35;border-radius:99px;overflow:hidden;margin:22px 0 26px}
+  .progress i{display:block;height:100%;background:var(--bleu);width:0%;transition:width .35s}
+  .q-titre{font-family:"Fraunces",serif;font-size:1.45rem;margin-bottom:6px}
+  .q-num{color:#8F96A8;font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+  .choix{display:grid;gap:12px;margin-top:18px}
+  .choix button{text-align:left;background:#151823;color:var(--creme);border:1.5px solid #333847;border-radius:14px;padding:16px 18px;font:inherit;font-size:1rem;cursor:pointer;transition:.15s}
+  .choix button:hover{border-color:var(--bleu);background:#1B2138}
+  .choix button small{display:block;color:#8F96A8;margin-top:3px;font-size:.86rem}
+  .cache{display:none !important}
+
+  .sliders{display:grid;gap:20px;margin-top:10px}
+  .slider-row label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}
+  .slider-row label output{color:var(--bleu);font-weight:700}
+  #diagnostic .slider-row label output{color:#9DB1FF}
+  input[type=range]{width:100%;accent-color:var(--bleu);height:28px}
+  .resultat{background:var(--creme);color:var(--encre);border-radius:18px;padding:26px;margin-top:26px}
+  .resultat h3{font-size:1.5rem;margin-bottom:8px}
+  .resultat .gros{font-family:"Fraunces",serif;font-size:clamp(1.9rem,4.5vw,2.7rem);color:var(--bleu);line-height:1.1}
+  .resultat .detail{color:var(--gris);margin:10px 0 18px}
+  .resultat .prudence{font-size:.82rem;color:var(--gris);border-top:1px solid var(--ligne);padding-top:12px;margin-top:16px}
+
+  /* Trois gestes */
+  .cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .carte{background:#fff;border:1px solid var(--ligne);border-radius:var(--radius);padding:26px}
+  .carte .num{font-family:"Fraunces",serif;color:var(--bleu);font-size:1.05rem;font-weight:700;letter-spacing:.05em}
+  .carte h3{font-size:1.35rem;margin:8px 0 8px}
+  .carte p{color:var(--gris);font-size:.97rem}
+
+  /* Méthode */
+  .methode{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:etape}
+  .etape{border-top:3px solid var(--bleu);padding-top:14px}
+  .etape b{font-family:"Fraunces",serif;font-size:1.15rem;display:block;margin-bottom:5px}
+  .etape p{color:var(--gris);font-size:.95rem}
+
+  .bandeau{background:var(--bleu);color:#fff;border-radius:24px;padding:38px 34px;text-align:center}
+  .bandeau h2{color:#fff;font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:10px}
+  .bandeau p{color:#D7DEFF;max-width:36em;margin:0 auto 22px}
+  .bandeau .btn{background:#fff;color:var(--bleu);border-color:#fff}
+  .bandeau .btn:hover{background:var(--encre);color:#fff;border-color:var(--encre)}
+
+  .faq details{background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{font-weight:600;cursor:pointer}
+  .faq p{color:var(--gris);margin-top:8px}
+
+  footer{border-top:1px solid var(--ligne);padding:30px 0 44px;color:var(--gris);font-size:.88rem}
+  footer .wrap{display:grid;gap:8px}
+
+  @media (max-width:820px){
+    .cartes,.methode{grid-template-columns:1fr}
+    #diagnostic{padding:30px 20px}
+    .hero{padding:42px 0 26px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <div><img src="logo-bleu.png" alt="AXEM IA"><span class="badge-demo">Démonstration</span></div>
+    <a class="btn" href="https://axem-ia.fr" target="_blank" rel="noopener">Premier échange offert</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker">Diagnostic IA · 90 secondes · Sans engagement</p>
+    <h1>Votre équipe perd des heures chaque semaine. <em>L'IA peut les lui rendre.</em></h1>
+    <p class="lead">Relances, comptes rendus, devis, tri des mails : répondez à 5 questions, estimez vos tâches répétitives, et découvrez concrètement où l'IA ferait gagner du temps chez vous — avec des chiffres prudents, pas des promesses.</p>
+    <div class="cta-row">
+      <a class="btn" href="#diagnostic">Lancer mon diagnostic</a>
+      <span class="note">Gratuit, sans créer de compte, aucun résultat n'est conservé.</span>
+    </div>
+    <div class="chiffres">
+      <div class="c"><b>2 associés</b><span>Un seul interlocuteur, du premier appel au suivi</span></div>
+      <div class="c"><b>Qualiopi</b><span>Organisme de formation certifié, financement OPCO possible</span></div>
+      <div class="c"><b>Vos dossiers</b><span>On forme vos équipes sur leurs cas réels, pas sur des exemples</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="diagnostic" aria-live="polite">
+    <h2 class="section-titre">Le diagnostic : <em>5 questions, vos réponses, un plan.</em></h2>
+    <p class="section-sous">Choisissez la réponse la plus proche de votre quotidien. À la fin, vous obtenez votre profil et une estimation du temps que votre équipe pourrait récupérer.</p>
+
+    <div id="bloc-questions">
+      <div class="progress"><i id="barre"></i></div>
+      <p class="q-num" id="q-num">Question 1 sur 5</p>
+      <p class="q-titre" id="q-titre"></p>
+      <div class="choix" id="q-choix"></div>
+    </div>
+
+    <div id="bloc-estimation" class="cache">
+      <p class="q-num">Dernière étape · Votre équipe</p>
+      <p class="q-titre">Trois curseurs pour estimer le temps récupérable</p>
+      <div class="sliders">
+        <div class="slider-row">
+          <label>Personnes concernées par les tâches répétitives <output id="o-equipe">12</output></label>
+          <input type="range" id="r-equipe" min="2" max="200" value="12" step="1">
+        </div>
+        <div class="slider-row">
+          <label>Heures perdues par personne et par semaine (relances, saisies, copier-coller…) <output id="o-heures">5 h</output></label>
+          <input type="range" id="r-heures" min="1" max="15" value="5" step="1">
+        </div>
+        <div class="slider-row">
+          <label>Coût horaire chargé moyen <output id="o-cout">35 €</output></label>
+          <input type="range" id="r-cout" min="20" max="90" value="35" step="5">
+        </div>
+      </div>
+      <p style="margin-top:20px"><button class="btn" id="btn-resultat" type="button">Voir mon résultat</button></p>
+    </div>
+
+    <div id="bloc-resultat" class="cache">
+      <div class="resultat">
+        <h3 id="res-profil"></h3>
+        <p class="gros" id="res-chiffre"></p>
+        <p class="detail" id="res-detail"></p>
+        <p class="detail" id="res-conseil"></p>
+        <a class="btn" href="https://axem-ia.fr" target="_blank" rel="noopener">En parler lors d'un premier échange offert</a>
+        <button class="btn ghost" id="btn-recommencer" type="button">Refaire le diagnostic</button>
+        <p class="prudence">Estimation indicative et volontairement prudente : elle suppose que 60 % seulement du temps répétitif repéré est automatisable, sur 46 semaines travaillées. Le vrai chiffre dépend de vos outils et de vos processus : c'est exactement ce qu'un diagnostic métier par métier permet de vérifier, avant tout engagement.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2 class="section-titre">Trois gestes, <em>un seul interlocuteur.</em></h2>
+    <p class="section-sous">AXEM IA forme vos équipes, branche l'IA sur vos outils, puis reste à vos côtés. Vous parlez toujours aux mêmes personnes : Alexis à la technique, Clément à la stratégie.</p>
+    <div class="cartes">
+      <div class="carte"><p class="num">01 · FORMER</p><h3>Sur vos vrais dossiers</h3><p>Claude, ChatGPT, Copilot : chaque participant traite ses propres cas pendant la formation et repart avec des usages qui servent dès le lendemain.</p></div>
+      <div class="carte"><p class="num">02 · AUTOMATISER</p><h3>Ce qui se répète tourne tout seul</h3><p>Relances, comptes rendus, devis, tri des mails : les agents et automatisations sont branchés sur les outils que vous avez déjà. Vous validez, l'agent exécute.</p></div>
+      <div class="carte"><p class="num">03 · ACCOMPAGNER</p><h3>On reste à vos côtés</h3><p>Du premier échange au suivi dans la durée, pas de relais, pas de jargon, pas de plateforme impersonnelle : deux associés qui connaissent votre contexte.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-titre">Un premier échange, <em>puis on avance.</em></h2>
+    <p class="section-sous">La méthode AXEM IA, en quatre temps.</p>
+    <div class="methode">
+      <div class="etape"><b>1 · Échange</b><p>Un premier échange offert pour comprendre votre équipe, vos outils et vos irritants du quotidien.</p></div>
+      <div class="etape"><b>2 · Diagnostic IA</b><p>Métier par métier : où l'IA fait réellement gagner du temps chez vous, et où elle n'en ferait pas.</p></div>
+      <div class="etape"><b>3 · Formation</b><p>Vos équipes apprennent sur leurs vrais dossiers, puis on automatise ce qui se répète.</p></div>
+      <div class="etape"><b>4 · Suivi</b><p>Un seul interlocuteur sur la durée, qui ajuste les outils à mesure que vos usages grandissent.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="bandeau">
+      <h2>Et si vos prochaines heures gagnées commençaient par un échange ?</h2>
+      <p>Le premier échange est offert et sans engagement : on écoute votre contexte, on repère quelques usages concrets, et on vous dit honnêtement si AXEM IA est le bon interlocuteur.</p>
+      <a class="btn" href="https://axem-ia.fr" target="_blank" rel="noopener">Parler à l'équipe AXEM IA</a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 class="section-titre">Vos questions, <em>nos réponses.</em></h2>
+    <p class="section-sous"></p>
+    <details><summary>Pour quelles équipes ?</summary><p>Pour toute équipe qui veut utiliser l'IA au quotidien : dirigeants, métiers, équipes techniques. Le programme est adapté à votre équipe avant la session.</p></details>
+    <details><summary>Sur quels outils travaillez-vous ?</summary><p>Claude, ChatGPT et Copilot pour la formation ; n8n, Make et Zapier pour l'automatisation. Le point de départ, ce sont les outils que vous avez déjà.</p></details>
+    <details><summary>Et nos données ?</summary><p>Le travail se fait dans vos outils, avec vos règles de confidentialité. Rien ne part sans votre accord.</p></details>
+    <details><summary>La formation peut-elle être financée ?</summary><p>AXEM IA est un organisme de formation certifié Qualiopi : votre OPCO peut financer la formation, selon votre branche et votre dossier, avec son accord écrit avant de commencer.</p></details>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><img src="logo-bleu.png" alt="AXEM IA" style="height:26px;width:auto"></p>
+    <p>Page de démonstration réalisée par Nahim Hadji, candidat à l'alternance Chef de projet IA (épreuve AXM-20261227-D16B, décembre 2026). Ce n'est pas une page officielle d'AXEM IA : les informations sur l'offre viennent du site axem-ia.fr, et les estimations du diagnostic sont indicatives.</p>
+    <p>© AXEM IA pour sa marque et son logo. Création libre de droits pour son auteur, rendue dans le cadre de l'épreuve.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var questions = [
+    { titre: "Les relances (clients, fournisseurs, paiements) chez vous, c'est…",
+      choix: [
+        { t:"Écrites une par une, à la main", s:"Chaque relance repart de zéro.", pts:0 },
+        { t:"Des modèles que l'on copie-colle", s:"Un début de système, encore manuel.", pts:1 },
+        { t:"Automatisées, on ne valide que les cas sensibles", s:"Le temps humain est gardé pour l'essentiel.", pts:2 }
+      ]},
+    { titre: "Après une réunion, le compte rendu…",
+      choix: [
+        { t:"Est rédigé de zéro par quelqu'un de l'équipe", s:"Souvent en retard, parfois jamais.", pts:0 },
+        { t:"Part de notes et d'un modèle fixe", s:"Plus rapide, mais encore chronophage.", pts:1 },
+        { t:"Est généré par l'IA puis relu et validé", s:"La réunion finit, le compte rendu suit.", pts:2 }
+      ]},
+    { titre: "Les devis et documents répétitifs…",
+      choix: [
+        { t:"Sont ressaisis à chaque fois", s:"Avec le risque d'erreur qui va avec.", pts:0 },
+        { t:"Partent de fichiers modèles", s:"On change les noms, les montants, les dates.", pts:1 },
+        { t:"Se génèrent depuis vos données", s:"L'humain contrôle, la machine remplit.", pts:2 }
+      ]},
+    { titre: "Les mails et demandes entrantes…",
+      choix: [
+        { t:"Sont triés à l'œil, boîte par boîte", s:"Le tri mange le début de chaque journée.", pts:0 },
+        { t:"Ont des règles et des dossiers de tri", s:"Un premier filtre, encore perfectible.", pts:1 },
+        { t:"Sont triés, résumés et parfois pré-répondus par l'IA", s:"On ouvre sa boîte sur l'essentiel.", pts:2 }
+      ]},
+    { titre: "Le suivi d'activité et les reportings…",
+      choix: [
+        { t:"Sont recompilés à la main chaque semaine", s:"Tableurs recopiés, chiffres à vérifier.", pts:0 },
+        { t:"Partent de tableaux tenus régulièrement", s:"Fiables, mais gourmands en temps.", pts:1 },
+        { t:"Se mettent à jour tout seuls", s:"L'équipe lit les chiffres, elle ne les fabrique plus.", pts:2 }
+      ]}
+  ];
+
+  var idx = 0, score = 0;
+  var elTitre = document.getElementById('q-titre'),
+      elChoix = document.getElementById('q-choix'),
+      elNum = document.getElementById('q-num'),
+      elBarre = document.getElementById('barre');
+
+  function fmt(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+
+  function afficherQuestion(){
+    var q = questions[idx];
+    elNum.textContent = 'Question ' + (idx+1) + ' sur ' + questions.length;
+    elTitre.textContent = q.titre;
+    elBarre.style.width = (idx / questions.length * 100) + '%';
+    elChoix.innerHTML = '';
+    q.choix.forEach(function(c){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = c.t + '<small>' + c.s + '</small>';
+      b.addEventListener('click', function(){
+        score += c.pts; idx++;
+        if (idx < questions.length) { afficherQuestion(); }
+        else {
+          elBarre.style.width = '100%';
+          document.getElementById('bloc-questions').classList.add('cache');
+          document.getElementById('bloc-estimation').classList.remove('cache');
+          document.getElementById('diagnostic').scrollIntoView({behavior:'smooth'});
+        }
+      });
+      elChoix.appendChild(b);
+    });
+  }
+
+  var rEquipe = document.getElementById('r-equipe'),
+      rHeures = document.getElementById('r-heures'),
+      rCout = document.getElementById('r-cout');
+  function majCurseurs(){
+    document.getElementById('o-equipe').textContent = rEquipe.value;
+    document.getElementById('o-heures').textContent = rHeures.value + ' h';
+    document.getElementById('o-cout').textContent = rCout.value + ' €';
+  }
+  [rEquipe, rHeures, rCout].forEach(function(r){ r.addEventListener('input', majCurseurs); });
+  majCurseurs();
+
+  document.getElementById('btn-resultat').addEventListener('click', function(){
+    var equipe = parseInt(rEquipe.value, 10),
+        heures = parseInt(rHeures.value, 10),
+        cout = parseInt(rCout.value, 10);
+    var semaines = 46, partAuto = 0.60;
+    var heuresAn = Math.round(equipe * heures * semaines * partAuto);
+    var eurosAn = heuresAn * cout;
+
+    var profil, conseil;
+    if (score <= 3) {
+      profil = "Profil : potentiel IA élevé — tout est à construire";
+      conseil = "Votre quotidien est encore très manuel : c'est là que les gains sont les plus rapides. Le bon premier pas : une formation sur vos vrais dossiers, puis l'automatisation d'un premier processus (souvent les relances ou les comptes rendus).";
+    } else if (score <= 7) {
+      profil = "Profil : bases en place — l'automatisation change l'échelle";
+      conseil = "Vous avez déjà des modèles et des réflexes : l'étape suivante est de brancher l'IA sur vos outils pour que ce qui se répète tourne tout seul, avec votre validation sur les cas sensibles.";
+    } else {
+      profil = "Profil : équipe déjà avancée — place aux agents sur mesure";
+      conseil = "Vos usages sont matures : les gains restants sont dans des agents reliés à vos données et un accompagnement dans la durée pour les faire grandir avec vos équipes.";
+    }
+
+    document.getElementById('res-profil').textContent = profil;
+    document.getElementById('res-chiffre').textContent = "≈ " + fmt(heuresAn) + " heures récupérables par an, soit ≈ " + fmt(eurosAn) + " € de temps de travail";
+    document.getElementById('res-detail').textContent = "Pour " + equipe + " personnes × " + heures + " h répétitives par semaine, avec l'hypothèse prudente que 60 % de ce temps peut être automatisé.";
+    document.getElementById('res-conseil').textContent = conseil;
+    document.getElementById('bloc-estimation').classList.add('cache');
+    document.getElementById('bloc-resultat').classList.remove('cache');
+    document.getElementById('diagnostic').scrollIntoView({behavior:'smooth'});
+  });
+
+  document.getElementById('btn-recommencer').addEventListener('click', function(){
+    idx = 0; score = 0;
+    document.getElementById('bloc-resultat').classList.add('cache');
+    document.getElementById('bloc-questions').classList.remove('cache');
+    afficherQuestion();
+  });
+
+  afficherQuestion();
+})();
+</script>
+</body>
+</html>
